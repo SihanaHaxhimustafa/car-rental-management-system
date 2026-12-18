@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register - Car Rental System</title>
+
+    <style>
+      
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at top right, #172B50, transparent 40%),
+        linear-gradient(135deg, #080F1F, #101C32, #080F1F);
+    padding: 25px;
+    color: #E2E8F0;
+}
+
+.register-container {
+    width: 480px;
+    max-width: 100%;
+    background: #111C33;
+    padding: 40px;
+    border: 1px solid rgba(41,121,255,0.25);
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.45),
+                0 0 25px rgba(41,121,255,0.08);
+}
+
+h1 {
+    text-align: center;
+    color: #F1F5F9;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #94A3B8;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #CBD5E1;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    background: #080F1F;
+    border: 1px solid #263957;
+    border-radius: 8px;
+    color: #F1F5F9;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+input::placeholder {
+    color: #64748B;
+}
+
+input:focus {
+    outline: none;
+    border-color: #2979FF;
+    box-shadow: 0 0 0 3px rgba(41,121,255,0.15);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #2979FF, #1557D5);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 18px rgba(41,121,255,0.25);
+}
+
+button:hover {
+    background: linear-gradient(135deg, #448FFF, #2979FF);
+    box-shadow: 0 7px 25px rgba(41,121,255,0.4);
+    transform: translateY(-2px);
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 25px;
+    color: #94A3B8;
+    font-size: 14px;
+}
+
+.login-link a {
+    color: #60A5FA;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-link a:hover {
+    color: #2979FF;
+    text-decoration: underline;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    color: #94A3B8;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back-link:hover {
+    color: #60A5FA;
+}
+
+@media(max-width: 500px) {
+    .register-container {
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <h1>🚗 Car Rental System</h1>
+
+        <p class="subtitle">
+            Create your Customer Account
+        </p>
+
+        <form action="/register" method="POST">
+
+            <!-- USERNAME -->
+            <div class="form-group">
+
+                <label for="username">
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    maxlength="50"
+                    placeholder="Enter your username"
+                    required
+                >
+
+            </div>
+
+            <!-- FIRST NAME -->
+            <div class="form-group">
+
+                <label for="first_name">
+                    First Name
+                </label>
+
+                <input
+                    type="text"
+                    id="first_name"
+                    name="first_name"
+                    maxlength="50"
+                    placeholder="Enter your first name"
+                    required
+                >
+
+            </div>
+
+            <!-- LAST NAME -->
+            <div class="form-group">
+
+                <label for="last_name">
+                    Last Name
+                </label>
+
+                <input
+                    type="text"
+                    id="last_name"
+                    name="last_name"
+                    maxlength="50"
+                    placeholder="Enter your last name"
+                    required
+                >
+
+            </div>
+
+            <!-- EMAIL -->
+            <div class="form-group">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    maxlength="100"
+                    placeholder="Enter your email"
+                    required
+                >
+
+            </div>
+
+            <!-- PHONE -->
+            <div class="form-group">
+
+                <label for="phone">
+                    Phone Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    maxlength="20"
+                    placeholder="Enter your phone number"
+                    required
+                >
+
+            </div>
+
+            <!-- DRIVER LICENSE -->
+            <div class="form-group">
+
+                <label for="driver_license">
+                    Driver License
+                </label>
+
+                <input
+                    type="text"
+                    id="driver_license"
+                    name="driver_license"
+                    maxlength="50"
+                    placeholder="Enter your driver license"
+                    required
+                >
+
+            </div>
+
+            <!-- ADDRESS -->
+            <div class="form-group">
+
+                <label for="address">
+                    Address
+                </label>
+
+                <input
+                    type="text"
+                    id="address"
+                    name="address"
+                    maxlength="255"
+                    placeholder="Enter your address"
+                    required
+                >
+
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    minlength="8"
+                    maxlength="72"
+                    placeholder="Create a password"
+                    required
+                >
+
+            </div>
+
+            <!-- REGISTER BUTTON -->
+            <button type="submit">
+                CREATE ACCOUNT
+            </button>
+
+        </form>
+
+        <!-- LOGIN LINK -->
+        <div class="login-link">
+
+            Already have an account?
+
+            <a href="/login">
+                Login here
+            </a>
+
+        </div>
+
+        <!-- BACK TO HOME -->
+        <a href="/" class="back-link">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</body>
+</html>

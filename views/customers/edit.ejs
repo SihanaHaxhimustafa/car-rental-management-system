@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Customer - Car Rental System</title>
+
+    <style>
+       
+:root {
+    --navy: #0b1220;
+    --sidebar: #0f172a;
+    --card: #151f32;
+    --blue: #3b82f6;
+    --blue-light: #60a5fa;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: rgba(148,163,184,.12);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--navy);
+    color: var(--text);
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: var(--sidebar);
+    color: white;
+    padding: 22px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    background: linear-gradient(135deg,#2563eb,#3b82f6);
+    padding: 12px 19px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .25s;
+    box-shadow: 0 5px 18px rgba(37,99,235,.15);
+}
+
+.navbar a:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* CONTAINER */
+
+.container {
+    max-width: 850px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+/* CARD */
+
+.card {
+    background: linear-gradient(145deg,#17243a,#131d30);
+    padding: 35px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 25px rgba(0,0,0,.2);
+}
+
+/* TITLE */
+
+h1 {
+    text-align: center;
+    color: var(--text);
+    margin-bottom: 35px;
+    font-size: 27px;
+    font-weight: 750;
+}
+
+/* FORM */
+
+.form-group {
+    margin-bottom: 23px;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+/* INPUTS */
+
+input,
+textarea {
+    width: 100%;
+    padding: 14px 15px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    font-size: 14px;
+    color: var(--text);
+    font-family: inherit;
+    outline: none;
+    transition: .25s;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(59,130,246,.12);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #64748b;
+}
+
+/* TEXTAREA */
+
+textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.6;
+}
+
+/* BUTTONS */
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+}
+
+.btn {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: .25s;
+    font-family: inherit;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg,#2563eb,#3b82f6);
+    color: white;
+    box-shadow: 0 5px 18px rgba(37,99,235,.15);
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    background: #334155;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #475569;
+    transform: translateY(-3px);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:750px) {
+
+    .navbar {
+        padding: 18px 20px;
+        gap: 12px;
+    }
+
+    .navbar h2 {
+        font-size: 17px;
+    }
+
+    .container {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    .card {
+        padding: 23px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+}
+
+@media(max-width:450px) {
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    .navbar a {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+}
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <h2>🚗 Car Rental System</h2>
+
+        <a href="/customers">
+            View Customers
+        </a>
+
+    </div>
+
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>✏️ Edit Customer</h1>
+
+            <form
+                action="/customers/update/<%= customer.id %>"
+                method="POST"
+            >
+
+                <div class="form-group">
+
+                    <label for="first_name">
+                        First Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="first_name"
+                        name="first_name"
+                        value="<%= customer.first_name %>"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="last_name">
+                        Last Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="last_name"
+                        name="last_name"
+                        value="<%= customer.last_name %>"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="<%= customer.email %>"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Phone
+                    </label>
+
+                    <input
+                        type="text"
+                        id="phone"
+                        name="phone"
+                        value="<%= customer.phone || '' %>"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="driver_license">
+                        Driver License
+                    </label>
+
+                    <input
+                        type="text"
+                        id="driver_license"
+                        name="driver_license"
+                        value="<%= customer.driver_license %>"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="address">
+                        Address
+                    </label>
+
+                    <textarea
+                        id="address"
+                        name="address"
+                    ><%= customer.address || '' %></textarea>
+
+                </div>
+
+
+                <div class="buttons">
+
+                    <a
+                        href="/customers"
+                        class="btn btn-secondary"
+                    >
+                        Cancel
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                    >
+                        Update Customer
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+<!--
+    Kjo faqe shfaq formularin për editimin e një klienti ekzistues.
+    Të dhënat e klientit shfaqen automatikisht në fushat e formularit.
+    Përdoruesi mund t'i ndryshojë të dhënat dhe t'i përditësojë ato.
+    Formulari i dërgon të dhënat te /customers/update/:id me metodën POST.
+    Kjo faqe është kryesisht View/Frontend dhe merret me pamjen e formularit.
+-->

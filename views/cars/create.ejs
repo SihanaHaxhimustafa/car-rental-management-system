@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Car - Car Rental System</title>
+
+    <style>
+       
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #0b1220;
+    --sidebar: #0f172a;
+    --card: #17243a;
+    --blue: #2563eb;
+    --blue-light: #60a5fa;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: rgba(148,163,184,.15);
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--navy);
+    color: var(--text);
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: var(--sidebar);
+    color: white;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 5px 20px rgba(0,0,0,.15);
+}
+
+.navbar h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 750;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    background: linear-gradient(135deg,#2563eb,#3b82f6);
+    padding: 11px 18px;
+    border-radius: 9px;
+    font-weight: 600;
+    transition: .25s;
+}
+
+.navbar a:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* CONTAINER */
+
+.container {
+    max-width: 700px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+/* CARD */
+
+.card {
+    background: linear-gradient(145deg,#192943,#131e31);
+    padding: 35px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 35px rgba(0,0,0,.25);
+}
+
+/* TITLE */
+
+h1 {
+    margin-top: 0;
+    margin-bottom: 32px;
+    color: white;
+    text-align: center;
+    font-size: 27px;
+    font-weight: 750;
+}
+
+/* FORM */
+
+.form-group {
+    margin-bottom: 21px;
+}
+
+label {
+    display: block;
+    margin-bottom: 9px;
+    font-weight: 600;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+/* INPUTS */
+
+input,
+select {
+    width: 100%;
+    padding: 13px 14px;
+    background: #0f1b30;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    font-size: 14px;
+    color: white;
+    font-family: inherit;
+    transition: .25s;
+}
+
+input::placeholder {
+    color: #64748b;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--blue-light);
+    box-shadow: 0 0 0 3px rgba(59,130,246,.15);
+    background: #14233c;
+}
+
+select option {
+    background: #17243a;
+    color: white;
+}
+
+/* FILE INPUT */
+
+input[type="file"] {
+    background: #0f1b30;
+    cursor: pointer;
+    padding: 11px;
+}
+
+input[type="file"]::file-selector-button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 6px;
+    margin-right: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: .2s;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: #1d4ed8;
+}
+
+/* IMAGE INFO */
+
+.image-info {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* BUTTONS */
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.btn {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 650;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: .25s;
+    font-family: inherit;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg,#2563eb,#3b82f6);
+    color: white;
+    box-shadow: 0 5px 15px rgba(37,99,235,.2);
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(37,99,235,.3);
+}
+
+.btn-secondary {
+    background: #334155;
+    color: #e2e8f0;
+}
+
+.btn-secondary:hover {
+    background: #475569;
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px) {
+
+    .navbar {
+        padding: 16px 18px;
+        gap: 12px;
+    }
+
+    .navbar h2 {
+        font-size: 16px;
+    }
+
+    .navbar a {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .container {
+        margin: 25px auto;
+        padding: 0 14px;
+    }
+
+    .card {
+        padding: 23px 18px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <div class="navbar">
+
+        <h2>🚗 Car Rental System</h2>
+
+        <a href="/cars">
+            View Cars
+        </a>
+
+    </div>
+
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <div class="card">
+
+            <h1>➕ Add New Car</h1>
+
+
+            <!--
+                enctype="multipart/form-data"
+                është e nevojshme për upload të fotografisë.
+            -->
+                //----------// 1
+            <form
+                action="/cars"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+
+                <!-- Brand -->
+                <div class="form-group">
+
+                    <label for="brand">
+                        Brand
+                    </label>
+
+                    <input
+                        type="text"
+                        id="brand"
+                        name="brand"
+                        placeholder="e.g. BMW"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Model -->
+                <div class="form-group">
+
+                    <label for="model">
+                        Model
+                    </label>
+
+                    <input
+                        type="text"
+                        id="model"
+                        name="model"
+                        placeholder="e.g. X5"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Year -->
+                <div class="form-group">
+
+                    <label for="year">
+                        Year
+                    </label>
+
+                    <input
+                        type="number"
+                        id="year"
+                        name="year"
+                        min="1900"
+                        max="2030"
+                        placeholder="e.g. 2023"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Color -->
+                <div class="form-group">
+
+                    <label for="color">
+                        Color
+                    </label>
+
+                    <input
+                        type="text"
+                        id="color"
+                        name="color"
+                        placeholder="e.g. Black"
+                    >
+
+                </div>
+
+
+                <!-- License Plate -->
+                <div class="form-group">
+
+                    <label for="license_plate">
+                        License Plate
+                    </label>
+
+                    <input
+                        type="text"
+                        id="license_plate"
+                        name="license_plate"
+                        placeholder="e.g. 01-123-AA"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Price -->
+                <div class="form-group">
+
+                    <label for="price_per_day">
+                        Price per Day (€)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="price_per_day"
+                        name="price_per_day"
+                        step="0.01"
+                        min="0"
+                        placeholder="e.g. 50"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Status -->
+                <div class="form-group">
+
+                    <label for="status">
+                        Status
+                    </label>
+
+                    <select
+                        id="status"
+                        name="status"
+                    >
+
+                        <option value="Available">
+                            Available
+                        </option>
+
+                        <option value="Rented">
+                            Rented
+                        </option>
+
+                        <option value="Maintenance">
+                            Maintenance
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Image -->
+                <div class="form-group">
+
+                    <label for="image">
+                        Car Image
+                    </label>
+
+                    <input
+                        type="file"
+                        id="image"
+                        name="image"
+                        accept="image/*"
+                        required
+                    >
+
+                    <div class="image-info">
+                        Choose a photo of the car (JPG, PNG, WEBP, etc.)
+                    </div>
+
+                </div>
+
+
+                <!-- Buttons -->
+                <div class="buttons">
+
+                    <a
+                        href="/cars"
+                        class="btn btn-secondary"
+                    >
+                        Cancel
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                    >
+                        Add Car
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+<!--
+    Kjo faqe paraqet formularin për shtimin e një veture të re.
+    Përdoruesi mund të vendosë të dhënat e veturës,
+    të zgjedhë statusin dhe të ngarkojë një fotografi.
+    Formulari i dërgon të dhënat te /cars me metodën POST.
+-->

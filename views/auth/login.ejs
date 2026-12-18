@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Car Rental System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background:
+                radial-gradient(circle at top right, #172B50, transparent 40%),
+                linear-gradient(135deg, #080F1F, #101C32, #080F1F);
+            padding: 20px;
+            color: #E2E8F0;
+        }
+
+        .login-container {
+            width: 420px;
+            max-width: 100%;
+            background: #111C33;
+            padding: 40px;
+            border: 1px solid rgba(41,121,255,0.25);
+            border-radius: 18px;
+            box-shadow:
+                0 15px 45px rgba(0,0,0,0.45),
+                0 0 25px rgba(41,121,255,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #F1F5F9;
+            margin-bottom: 10px;
+            font-size: 27px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #94A3B8;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #CBD5E1;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            background: #080F1F;
+            border: 1px solid #263957;
+            border-radius: 8px;
+            color: #F1F5F9;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        input::placeholder {
+            color: #64748B;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2979FF;
+            box-shadow: 0 0 0 3px rgba(41,121,255,0.15);
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        select option {
+            background: #111C33;
+            color: #F1F5F9;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #2979FF, #1557D5);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 18px rgba(41,121,255,0.25);
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #448FFF, #2979FF);
+            box-shadow: 0 7px 25px rgba(41,121,255,0.4);
+            transform: translateY(-2px);
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #94A3B8;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: #60A5FA;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .register-link a:hover {
+            color: #2979FF;
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #94A3B8;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #60A5FA;
+        }
+
+        @media(max-width: 500px) {
+            .login-container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <h1>🚗 Car Rental System</h1>
+
+        <p class="subtitle">
+            Welcome back! Please login.
+        </p>
+
+        <form action="/login" method="POST">
+
+            <!-- EMAIL -->
+            <div class="form-group">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+            </div>
+
+            <!-- ROLE -->
+            <div class="form-group">
+
+                <label for="role">
+                    Login As
+                </label>
+
+                <select
+                    id="role"
+                    name="role"
+                    required
+                >
+
+                    <option value="">
+                        Select your role
+                    </option>
+
+                    <option value="admin">
+                        Admin
+                    </option>
+
+                    <option value="employee">
+                        Employee
+                    </option>
+
+                    <option value="customer">
+                        Customer
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- LOGIN BUTTON -->
+            <button type="submit">
+                LOGIN
+            </button>
+
+        </form>
+
+        <!-- REGISTER -->
+        <div class="register-link">
+
+            Don't have an account?
+
+            <a href="/register">
+                Register here
+            </a>
+
+        </div>
+
+        <!-- BACK TO HOME -->
+        <a href="/" class="back-link">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>New Rental | Car Rental System</title>
+
+    <style>
+
+      
+:root {
+    --navy: #0b1220;
+    --sidebar: #0f172a;
+    --card: #151f32;
+    --blue: #3b82f6;
+    --blue-light: #60a5fa;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: rgba(148,163,184,.12);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--navy);
+    color: var(--text);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 260px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 28px 18px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 21px;
+    font-weight: 800;
+    padding: 10px 12px 38px;
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg,#2563eb,#60a5fa);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.menu-title {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 15px 12px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    transition: .25s;
+}
+
+.menu a:hover {
+    background: rgba(59,130,246,.15);
+    color: white;
+}
+
+.menu a.active {
+    background: linear-gradient(135deg,#2563eb,#3b82f6);
+    color: white;
+    box-shadow: 0 5px 18px rgba(37,99,235,.25);
+}
+
+.menu-icon {
+    width: 25px;
+    text-align: center;
+    font-size: 19px;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    padding: 35px 38px;
+}
+
+/* HEADER */
+
+.header {
+    margin-bottom: 30px;
+    padding-bottom: 23px;
+    border-bottom: 1px solid var(--border);
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 750;
+    color: var(--text);
+}
+
+.header p {
+    color: var(--muted);
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+/* FORM CARD */
+
+.form-card {
+    background: linear-gradient(145deg,#17243a,#131d30);
+    max-width: 900px;
+    border-radius: 16px;
+    padding: 32px;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 25px rgba(0,0,0,.2);
+}
+
+/* FORM GRID */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 23px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+/* LABELS */
+
+label {
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+/* INPUTS */
+
+input,
+select {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    font-size: 14px;
+    background: #0f172a;
+    color: var(--text);
+    font-family: inherit;
+    outline: none;
+    transition: .25s;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(59,130,246,.12);
+}
+
+input::placeholder {
+    color: #64748b;
+}
+
+select option {
+    background: #0f172a;
+    color: white;
+}
+
+/* DATE INPUT */
+
+input[type="date"] {
+    color-scheme: dark;
+    cursor: pointer;
+}
+
+/* PRICE BOX */
+
+.price-box {
+    background: linear-gradient(135deg,#172f59,#173f80);
+    border: 1px solid rgba(96,165,250,.3);
+    border-radius: 12px;
+    padding: 18px 20px;
+    transition: .25s;
+}
+
+.price-box:hover {
+    border-color: var(--blue);
+    transform: translateY(-2px);
+}
+
+.price-label {
+    color: #bfdbfe;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.price {
+    color: white;
+    font-size: 28px;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+/* BUTTONS */
+
+.buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 13px;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+}
+
+.btn {
+    border: none;
+    padding: 14px 22px;
+    border-radius: 9px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .25s;
+    font-family: inherit;
+}
+
+.cancel {
+    background: #334155;
+    color: white;
+}
+
+.cancel:hover {
+    background: #475569;
+    transform: translateY(-3px);
+}
+
+.save {
+    background: linear-gradient(135deg,#2563eb,#3b82f6);
+    color: white;
+    box-shadow: 0 5px 18px rgba(37,99,235,.15);
+}
+
+.save:hover {
+    background: #1d4ed8;
+    transform: translateY(-3px);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px) {
+    .main {
+        padding: 30px 25px;
+    }
+}
+
+@media(max-width:750px) {
+
+    .sidebar {
+        width: 72px;
+        padding: 20px 8px;
+    }
+
+    .logo span,
+    .menu-title,
+    .menu a span {
+        display: none;
+    }
+
+    .logo {
+        justify-content: center;
+        padding: 10px 0 30px;
+    }
+
+    .menu a {
+        justify-content: center;
+        padding: 14px 5px;
+    }
+
+    .main {
+        margin-left: 72px;
+        width: calc(100% - 72px);
+        padding: 22px 16px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .form-card {
+        padding: 22px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+}
+
+@media(max-width:450px) {
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .price {
+        font-size: 25px;
+    }
+}
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            🚗
+        </div>
+
+        <span>
+            Car Rental
+        </span>
+
+    </div>
+
+
+    <div class="menu-title">
+        Main Menu
+    </div>
+
+
+    <nav class="menu">
+
+        <a href="/">
+            <div class="menu-icon">📊</div>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="/cars">
+            <div class="menu-icon">🚗</div>
+            <span>Cars</span>
+        </a>
+
+        <a href="/customers">
+            <div class="menu-icon">👥</div>
+            <span>Customers</span>
+        </a>
+
+        <a href="/rentals" class="active">
+            <div class="menu-icon">📋</div>
+            <span>Rentals</span>
+        </a>
+
+    </nav>
+
+</aside>
+
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+
+    <div class="header">
+
+        <h1>
+            📋 New Rental
+        </h1>
+
+        <p>
+            Create a new car rental reservation
+        </p>
+
+    </div>
+
+
+
+    <div class="form-card">
+
+
+        <form
+            action="/rentals"
+            method="POST"
+            id="rentalForm"
+        >
+
+
+            <div class="form-grid">
+
+
+                <!-- CAR -->
+
+                <div class="form-group">
+
+                    <label for="car_id">
+                        Select Car
+                    </label>
+
+                    <select
+                        name="car_id"
+                        id="car_id"
+                        required
+                    >
+
+                        <option value="">
+                            -- Select a car --
+                        </option>
+
+
+                        <% cars.forEach(car => { %>
+
+                            <option
+                                value="<%= car.id %>"
+                                data-price="<%= car.price_per_day %>"
+                            >
+
+                                <%= car.brand %>
+                                <%= car.model %>
+                                -
+                                €<%= Number(
+                                    car.price_per_day
+                                ).toFixed(2) %>/day
+
+                            </option>
+
+                        <% }); %>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- CUSTOMER -->
+
+                <div class="form-group">
+
+                    <label for="customer_id">
+                        Select Customer
+                    </label>
+
+                    <select
+                        name="customer_id"
+                        id="customer_id"
+                        required
+                    >
+
+                        <option value="">
+                            -- Select a customer --
+                        </option>
+
+
+                        <% customers.forEach(customer => { %> // Kjo pjesë merr listën e klientëve nga Controller-i 
+                                                                 dhe përmes forEach krijon një opsion për secilin klient në dropdown, 
+                                                                 duke shfaqur emrin, mbiemrin dhe email-in, ndërsa si vlerë ruan ID-në e klientit.
+
+                            <option
+                                value="<%= customer.id %>"
+                            >
+
+                                <%= customer.first_name %>
+                                <%= customer.last_name %>
+                                -
+                                <%= customer.email %>
+
+                            </option>
+
+                        <% }); %>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- START DATE -->
+
+                <div class="form-group">
+
+                    <label for="start_date">
+                        Start Date
+                    </label>
+
+                    <input
+                        type="date"
+                        name="start_date"
+                        id="start_date"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- END DATE -->
+
+                <div class="form-group">
+
+                    <label for="end_date">
+                        End Date
+                    </label>
+
+                    <input
+                        type="date"
+                        name="end_date"
+                        id="end_date"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- STATUS -->
+
+                <div class="form-group">
+
+                    <label for="status">
+                        Status
+                    </label>
+
+                    <select
+                        name="status"
+                        id="status"
+                        required
+                    >
+
+                        <option value="Pending">
+                            Pending
+                        </option>
+
+                        <option value="Confirmed">
+                            Confirmed
+                        </option>
+
+                        <option value="Completed">
+                            Completed
+                        </option>
+
+                        <option value="Cancelled">
+                            Cancelled
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- TOTAL PRICE -->
+
+                <div class="form-group">
+
+                    <label>
+                        Total Price
+                    </label>
+
+                    <div class="price-box">
+
+                        <div class="price-label">
+                            Rental total
+                        </div>
+
+                        <div
+                            class="price"
+                            id="priceDisplay"
+                        >
+                            €0.00
+                        </div>
+
+                    </div>
+
+                    <input
+                        type="hidden"
+                        name="total_price"
+                        id="total_price"
+                        value="0"
+                    >
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- BUTTONS -->
+
+            <div class="buttons">
+
+                <a
+                    href="/rentals"
+                    class="btn cancel"
+                >
+                    Cancel
+                </a>
+
+
+                <button
+                    type="submit"
+                    class="btn save"
+                >
+                    Create Rental
+                </button>
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+
+</main>
+
+
+
+<script>
+
+    const carSelect =
+        document.getElementById('car_id');
+
+    const startDate =
+        document.getElementById('start_date');
+
+    const endDate =
+        document.getElementById('end_date');
+
+    const priceDisplay =
+        document.getElementById('priceDisplay');
+
+    const totalPrice =
+        document.getElementById('total_price');
+
+// ketu eshte kalkulimi i vetura 
+    function calculatePrice() {
+
+        const selectedCar =
+            carSelect.options[
+                carSelect.selectedIndex
+            ];
+
+
+        const pricePerDay =
+            Number(
+                selectedCar?.dataset.price || 0
+            );
+
+
+        const start =
+            new Date(startDate.value);
+
+        const end =
+            new Date(endDate.value);
+
+
+        if (
+            !carSelect.value ||
+            !startDate.value ||
+            !endDate.value ||
+            pricePerDay <= 0
+        ) {
+
+            priceDisplay.textContent =
+                '€0.00';
+
+            totalPrice.value = '0';
+
+            return;
+        }
+
+
+        const difference =
+            end.getTime() -
+            start.getTime();
+
+
+        const days =
+            Math.ceil(
+                difference /
+                (1000 * 60 * 60 * 24)
+            );
+
+
+        if (days <= 0) {
+
+            priceDisplay.textContent =
+                '€0.00';
+
+            totalPrice.value = '0';
+
+            return;
+        }
+
+
+        const total =
+            days * pricePerDay;
+
+
+        priceDisplay.textContent =
+            '€' + total.toFixed(2);
+
+
+        totalPrice.value =
+            total.toFixed(2);
+    }
+
+
+    carSelect.addEventListener(
+        'change',
+        calculatePrice
+    );
+
+
+    startDate.addEventListener(
+        'change',
+        calculatePrice
+    );
+
+
+    endDate.addEventListener(
+        'change',
+        calculatePrice
+    );
+
+
+    document
+        .getElementById('rentalForm')
+        .addEventListener('submit', function(event) {
+
+            const start =
+                new Date(startDate.value);
+
+            const end =
+                new Date(endDate.value);
+
+
+            if (
+                startDate.value &&
+                endDate.value &&
+                end <= start
+            ) {
+
+                event.preventDefault();
+
+                alert(
+                    'End date must be after start date.'
+                );
+
+                return;
+            }
+
+
+            if (
+                Number(totalPrice.value) <= 0
+            ) {
+
+                event.preventDefault();
+
+                alert(
+                    'Please select a car and valid rental dates.'
+                );
+            }
+
+        });
+
+</script>
+
+
+</body>
+
+</html>
+<!--
+    Kjo faqe shfaq formularin për krijimin e një rental të ri.
+    Përdoruesi zgjedh veturën dhe klientin, cakton datat e rentalit
+    dhe statusin e rezervimit.
+    JavaScript llogarit automatikisht çmimin total sipas ditëve
+    dhe çmimit të veturës.
+    Formulari i dërgon të dhënat te /rentals me metodën POST.
+    Kjo faqe është View/Frontend dhe përmban edhe JavaScript
+    për llogaritjen dhe kontrollimin e të dhënave.
+-->
+Kalkulimi i çmimit total bëhet në View, konkretisht me JavaScript. Çmimi llogaritet duke shumëzuar numrin e
+ ditëve të rentalit me çmimin ditor të veturës. Rezultati pastaj dërgohet te Controller-i për t'u ruajtur në databazë.
