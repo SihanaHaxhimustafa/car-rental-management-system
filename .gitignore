@@ -1,27 +1,12 @@
-
-# Node.js dependencies
+# Dependencies
 node_modules/
 
-# Environment variables and sensitive data
+# Environment variables
 .env
-.env.*
-!.env.example
 
-# Log files
-logs/
-*.log
-npm-debug.log*
-
-# Operating system files
+# System files
 .DS_Store
 Thumbs.db
 
-# Visual Studio Code
-.vscode/
-
-# Temporary files
-tmp/
-temp/
-
-# Build files
-dist/
+# Logs
+npm-debug.log*
